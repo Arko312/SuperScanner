@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SuperScanner.App/SuperScanner.App.csproj" />
+    <Project Path="src/SuperScanner.Cli/SuperScanner.Cli.csproj" />
+    <Project Path="src/SuperScanner.Core/SuperScanner.Core.csproj" />
+    <Project Path="src/SuperScanner.Wpf/SuperScanner.Wpf.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SuperScanner.Tests/SuperScanner.Tests.csproj" />
+  </Folder>
+</Solution>

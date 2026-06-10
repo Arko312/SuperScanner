@@ -1,0 +1,28 @@
+{
+  // Copy to "superscanner.ai.json" and pick ONE provider block.
+  // The scanner reads this automatically (or pass --ai-config <path>).
+  // API keys are NEVER stored here — only the NAME of the env var that holds them.
+
+  // ── Provider: OpenAiCompatible ──────────────────────────────────────────────
+  // Works with OpenAI, OpenRouter, Groq, Together, Ollama, LM Studio, etc.
+  //   OpenAI:     "Endpoint": "https://api.openai.com/v1",  "ApiKeyEnvVar": "OPENAI_API_KEY"
+  //   Ollama:     "Endpoint": "http://localhost:11434/v1",  "ApiKeyEnvVar": ""   (no key needed)
+  "Provider": "OpenAiCompatible",
+  "Endpoint": "http://localhost:11434/v1",
+  "Model": "llama3",
+  "ApiKeyEnvVar": "",
+  "IncludeFileContents": true,
+  "MaxUploadBytes": 262144,
+  "TimeoutSeconds": 90
+
+  // ── Provider: Anthropic (Claude) ────────────────────────────────────────────
+  // "Provider": "Anthropic",
+  // "Model": "claude-opus-4-8",
+  // "ApiKeyEnvVar": "ANTHROPIC_API_KEY"
+
+  // ── Provider: Cli (any command — prompt piped to stdin, response from stdout) ─
+  // "Provider": "Cli",
+  // "CliCommand": "claude",          "CliArgs": ["-p"]
+  // "CliCommand": "ollama",          "CliArgs": ["run", "llama3"]
+  // "CliCommand": "llm",             "CliArgs": []
+}

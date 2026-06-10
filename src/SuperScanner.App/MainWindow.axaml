@@ -1,0 +1,136 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SuperScanner.App.MainWindow"
+        Title="SuperScanner" Width="940" Height="700"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel Margin="14">
+        <StackPanel DockPanel.Dock="Top" Spacing="6">
+            <TextBlock Text="SuperScanner" FontSize="20" FontWeight="Bold" />
+            <TextBlock Foreground="Gray" TextWrapping="Wrap"
+                       Text="File scanner &amp; data-flow tracer — TRACE, never HACK. Reads files and this machine's own connections; never modifies files or contacts remote servers." />
+
+            <DockPanel>
+                <Button x:Name="BrowseButton" Content="Browse…" DockPanel.Dock="Right" Width="80" Margin="6,0,0,0" />
+                <Button x:Name="StopButton" Content="Stop" DockPanel.Dock="Right" Width="70" Margin="6,0,0,0" IsEnabled="False" />
+                <Button x:Name="ScanButton" Content="Scan" DockPanel.Dock="Right" Width="90" />
+                <TextBox x:Name="PathBox" Watermark="Folder to scan…" />
+            </DockPanel>
+
+            <WrapPanel>
+                <CheckBox x:Name="FullDiskCheck" Content="Full disk (needs admin)" Margin="0,0,18,0" />
+                <CheckBox x:Name="TraceCheck" Content="Trace connections" Margin="0,0,18,0" />
+                <CheckBox x:Name="EnrichCheck" Content="Resolve owners (DNS/RDAP)" Margin="0,0,18,0" />
+                <CheckBox x:Name="VtCheck" Content="VirusTotal (hash lookup)" Margin="0,0,18,0" />
+                <CheckBox x:Name="ProcCheck" Content="Inspect processes" Margin="0,0,18,0" />
+                <CheckBox x:Name="ProcMemCheck" Content="Scan RAM (admin)" Margin="0,0,18,0" />
+                <CheckBox x:Name="AutorunCheck" Content="Autoruns audit" Margin="0,0,18,0" />
+                <CheckBox x:Name="MonitorCheck" Content="Behavior monitor 8s (admin)" Margin="0,0,18,0" />
+                <CheckBox x:Name="AiCheck" Content="AI-explain severe (uploads contents)" Margin="0,0,18,0" />
+            </WrapPanel>
+
+            <ProgressBar x:Name="Progress" Height="4" IsVisible="False" />
+            <TextBlock x:Name="StatusText" Foreground="Gray" Text="Ready. Choose a folder and click Scan." />
+        </StackPanel>
+
+        <TabControl>
+            <TabItem Header="Findings">
+                <ListBox x:Name="FindingsList">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="#22000000" BorderThickness="0,0,0,1" Padding="2,7">
+                                <StackPanel Spacing="3">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Background="{Binding SeverityBrush}" CornerRadius="3" Padding="7,1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding SeverityText}" Foreground="White" FontWeight="Bold" FontSize="11" />
+                                        </Border>
+                                        <TextBlock Text="{Binding Path}" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Detail}" Foreground="Gray" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Reputation}" FontWeight="SemiBold" TextWrapping="Wrap"
+                                               IsVisible="{Binding HasReputation}" />
+                                    <Border Background="#F2F6FB" CornerRadius="4" Padding="9" IsVisible="{Binding HasExplanation}">
+                                        <TextBlock Text="{Binding Explanation}" TextWrapping="Wrap" />
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </TabItem>
+
+            <TabItem Header="Connections">
+                <ListBox x:Name="ConnectionsList">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,3" Spacing="1">
+                                <TextBlock Text="{Binding Line}" />
+                                <TextBlock Text="{Binding Detail}" Foreground="Gray" IsVisible="{Binding HasDetail}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </TabItem>
+
+            <TabItem Header="Processes">
+                <ListBox x:Name="ProcessesList">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="#22000000" BorderThickness="0,0,0,1" Padding="2,7">
+                                <StackPanel Spacing="3">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Background="{Binding SeverityBrush}" CornerRadius="3" Padding="7,1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding SeverityText}" Foreground="White" FontWeight="Bold" FontSize="11" />
+                                        </Border>
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Detail}" Foreground="Gray" TextWrapping="Wrap" IsVisible="{Binding HasDetail}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </TabItem>
+
+            <TabItem Header="Autoruns">
+                <ListBox x:Name="AutorunsList">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="#22000000" BorderThickness="0,0,0,1" Padding="2,7">
+                                <StackPanel Spacing="3">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Background="{Binding SeverityBrush}" CornerRadius="3" Padding="7,1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding SeverityText}" Foreground="White" FontWeight="Bold" FontSize="11" />
+                                        </Border>
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Detail}" Foreground="Gray" TextWrapping="Wrap" IsVisible="{Binding HasDetail}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </TabItem>
+
+            <TabItem Header="Behavior">
+                <ListBox x:Name="BehaviorList">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="#22000000" BorderThickness="0,0,0,1" Padding="2,7">
+                                <StackPanel Spacing="3">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Background="{Binding SeverityBrush}" CornerRadius="3" Padding="7,1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding SeverityText}" Foreground="White" FontWeight="Bold" FontSize="11" />
+                                        </Border>
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Detail}" Foreground="Gray" TextWrapping="Wrap" IsVisible="{Binding HasDetail}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

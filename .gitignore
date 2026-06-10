@@ -1,0 +1,10 @@
+bin/
+obj/
+*.user
+test-fixture/
+.vs/
+# Published app output + machine-specific shortcut (regenerate with build-launcher).
+app/
+*.lnk
+# Local AI provider config (may hold private endpoints); the .example is tracked.
+superscanner.ai.json

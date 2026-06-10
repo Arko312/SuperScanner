@@ -1,0 +1,11 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SuperScanner.App.App">
+    <Application.Styles>
+        <FluentTheme />
+        <!-- Avalonia equivalent of WPF's ListBox HorizontalContentAlignment=Stretch -->
+        <Style Selector="ListBoxItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+    </Application.Styles>
+</Application>
